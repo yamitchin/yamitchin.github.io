@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yamit Chinchilla — Data Analyst, Data Scientist, Business Analyst</title>
+<meta name="description" content="Data analyst and data scientist in Sydney. Master of Data Science, AWS certified, 3+ years at PwC and Veridooh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #fbfaf7;
+    --ink: #1b1a17;
+    --ink-2: #5e5b53;
+    --ink-3: #6f6b61;
+    --line: rgba(27, 26, 23, .10);
+    --accent: #d9730d;
+    --accent-ink: #a8530a;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* nav */
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .nav .name { font-weight: 500; }
+  .nav ul { display: flex; gap: 28px; list-style: none; padding: 0; font-size: 14px; color: var(--ink-2); }
+  .nav ul a { transition: color .15s var(--ease); }
+  .nav ul a:hover { color: var(--ink); }
+
+  /* banner */
+  .banner { border-radius: 16px; overflow: hidden; background: #000; }
+  .banner img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; object-fit: cover; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 64px; align-items: center; padding: 64px 0 72px; }
+  .eyebrow { font: 400 13px/20px var(--mono); color: var(--ink-3); margin-bottom: 16px; }
+  h1 { font: 500 clamp(36px, 5vw, 52px)/1.08 var(--sans); letter-spacing: -.02em; max-width: 16ch; }
+  .lede { margin-top: 24px; max-width: 56ch; color: var(--ink-2); font-size: 18px; line-height: 1.6; }
+  .actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 10px; font-weight: 500; font-size: 15px; transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .15s var(--ease); }
+  .btn:active { transform: scale(.98); }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn.primary:hover { background: #34322d; }
+  .btn.quiet { border: 1px solid var(--line); background: transparent; }
+  .btn.quiet:hover { background: var(--surface); border-color: rgba(27, 26, 23, .2); }
+  .portrait { justify-self: end; width: 232px; }
+  .portrait img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 12px; background: var(--surface); }
+  .portrait p { margin-top: 12px; font: 400 13px/20px var(--mono); color: var(--ink-3); }
+
+  /* section heading with the line-and-dot from the banner */
+  .sec { padding: 0 0 72px; }
+  .sec-head { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+  .sec-head::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); flex: none; }
+  .sec-head h2 { font: 500 14px/20px var(--mono); color: var(--ink); flex: none; }
+  .sec-head::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+
+  /* proof row */
+  .proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; }
+  .stat b { display: block; font: 500 32px/40px var(--mono); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .stat span { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .about p { color: var(--ink-2); max-width: 60ch; }
+  .about p + p { margin-top: 16px; }
+  dl { display: grid; grid-template-columns: 96px 1fr; row-gap: 12px; column-gap: 16px; font-size: 15px; }
+  dt { font: 400 13px/24px var(--mono); color: var(--ink-3); }
+  dd a { border-bottom: 1px solid var(--line); transition: border-color .15s var(--ease), color .15s var(--ease); }
+  dd a:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; }
+  .skills h3 { font: 400 13px/20px var(--mono); color: var(--ink-3); margin-bottom: 8px; }
+  .row { padding: 20px 0; border-top: 1px solid var(--line); }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .row h4 { font: 500 16px/24px var(--sans); }
+  .row p { margin-top: 4px; font-size: 15px; color: var(--ink-2); }
+  .row .tools { font: 400 13px/20px var(--mono); color: var(--ink-3); margin-top: 8px; }
+
+  /* projects */
+  .projects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .card { grid-column: span 3; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; transition: border-color .15s var(--ease), background-color .15s var(--ease); }
+  .card:hover { border-color: rgba(27, 26, 23, .24); background: #fff; }
+  .card.wide { grid-column: span 6; flex-direction: row; gap: 48px; }
+  .card .figure { font: 500 40px/48px var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .card .unit { font: 400 13px/20px var(--mono); color: var(--ink-3); margin-top: 4px; }
+  .card h3 { font: 500 18px/28px var(--sans); margin-top: 24px; }
+  .card p { margin-top: 8px; font-size: 15px; color: var(--ink-2); flex: 1; }
+  .card .tools { margin-top: 20px; font: 400 13px/20px var(--mono); color: var(--ink-3); }
+  .card .more { margin-top: 16px; font-size: 14px; font-weight: 500; color: var(--accent-ink); }
+  .card .more::after { content: " →"; transition: margin-left .15s var(--ease); }
+  .card:hover .more::after { margin-left: 2px; }
+  .card.wide .copy { flex: 1; display: flex; flex-direction: column; }
+  .card.wide .copy h3 { margin-top: 24px; }
+  .chart { flex: 1.1; align-self: center; }
+  .chart .bar { display: flex; height: 40px; border-radius: 8px; overflow: hidden; background: #e8e5dd; }
+  .chart .bar i { display: block; width: 12%; background: var(--accent); }
+  .chart .scale { display: flex; justify-content: space-between; margin-top: 12px; font: 400 13px/20px var(--mono); color: var(--ink-3); }
+  .chart .scale b { color: var(--accent-ink); font-weight: 500; }
+  .chart .caption { margin-top: 20px; font-size: 14px; color: var(--ink-2); }
+  .also { margin-top: 24px; font-size: 15px; color: var(--ink-2); }
+  .also a { border-bottom: 1px solid var(--line); transition: border-color .15s var(--ease), color .15s var(--ease); }
+  .also a:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+  /* featured projects */
+  .card.feature { grid-column: span 6; flex-direction: row; gap: 56px; padding: 40px; border-radius: 20px; }
+  .card.feature .copy { flex: 1.15; display: flex; flex-direction: column; min-width: 0; }
+  .card.feature h3 { margin-top: 20px; font-size: 28px; line-height: 36px; letter-spacing: -.01em; }
+  .card.feature .figure { margin-top: 24px; font-size: 56px; line-height: 64px; }
+  .card.feature .lead { margin-top: 16px; font-size: 17px; line-height: 28px; color: var(--ink-2); flex: none; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge { font: 400 12px/20px var(--mono); padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); }
+  .points { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  .points li { position: relative; padding-left: 20px; font-size: 15px; line-height: 24px; color: var(--ink-2); }
+  .points li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 1px; background: currentColor; opacity: .6; }
+  .points b { font-weight: 500; color: var(--ink); }
+  .card.feature .tools { margin-top: 24px; }
+
+  .flow { flex: 1; list-style: none; padding: 0; margin: 0; align-self: center; display: grid; gap: 0; min-width: 0; }
+  .flow li { position: relative; display: grid; grid-template-columns: 32px 1fr; column-gap: 16px; padding: 0 0 28px; }
+  .flow li::before { content: ""; position: absolute; left: 11px; top: 28px; bottom: 4px; width: 1px; background: var(--line); }
+  .flow li.last { padding-bottom: 0; }
+  .flow li.last::before { display: none; }
+  .flow .n { grid-row: span 2; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); font: 400 11px/22px var(--mono); text-align: center; color: var(--ink-3); background: var(--surface); }
+  .flow b { font: 500 16px/24px var(--sans); }
+  .flow li > span:last-child { font-size: 14px; line-height: 20px; color: var(--ink-2); }
+
+  /* the professional project is the one dark, bright element on the page */
+  .card.pro { background: var(--ink); border-color: var(--ink); color: #f1eee8; }
+  .card.pro:hover { background: #24221e; border-color: #24221e; }
+  .card.pro .badge { border-color: rgba(241, 238, 232, .22); color: #c9c5bb; }
+  .card.pro .badge:first-child { background: var(--accent); border-color: var(--accent); color: #1b1a17; font-weight: 500; }
+  .card.pro .lead, .card.pro .points li, .card.pro .flow li > span:last-child { color: #c9c5bb; }
+  .card.pro .points b, .card.pro .flow b { color: #fff; }
+  .card.pro .tools { color: #a6a298; }
+  .card.pro .more { color: #f0a45f; }
+  .card.pro .flow li::before { background: rgba(241, 238, 232, .18); }
+  .card.pro .flow .n { background: transparent; border-color: rgba(241, 238, 232, .28); color: #c9c5bb; }
+  .card.pro .flow li.last .n { background: var(--accent); border-color: var(--accent); color: #1b1a17; }
+  .card.uni .badge:first-child { border-color: var(--accent); color: var(--accent-ink); }
+  .card.uni .flow li.last .n { background: var(--accent); border-color: var(--accent); color: #1b1a17; }
+  .card.uni { border-color: rgba(27, 26, 23, .18); }
+
+  /* resume */
+  .resume-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+  .resume-bar p { color: var(--ink-2); }
+  .resume-bar .actions { margin-top: 0; }
+  .pdf { display: block; width: 100%; height: 960px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .pdf-fallback { padding: 32px; color: var(--ink-2); }
+  .pdf-fallback a { border-bottom: 1px solid var(--accent); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: 14px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* one entrance */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > *, .banner { animation: rise .5s var(--ease) both; }
+    .hero > :nth-child(2) { animation-delay: .08s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  }
+
+  @media (max-width: 880px) {
+    .wrap { padding: 0 20px; }
+    .nav { height: auto; padding: 16px 0; flex-wrap: wrap; gap: 8px 24px; }
+    .nav ul { gap: 16px; flex-wrap: wrap; }
+    .hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 0 56px; }
+    .portrait { justify-self: start; width: 160px; order: 2; }
+    .proof { grid-template-columns: 1fr 1fr; }
+    .about, .skills { grid-template-columns: 1fr; gap: 40px; }
+    .projects { grid-template-columns: minmax(0, 1fr); }
+    .card { min-width: 0; }
+    .card, .card.wide { grid-column: auto; }
+    .card.wide { flex-direction: column; gap: 24px; }
+    .card.feature { flex-direction: column; gap: 32px; padding: 24px; border-radius: 16px; }
+    .card.feature h3 { font-size: 24px; line-height: 32px; }
+    .card.feature .figure { font-size: 44px; line-height: 52px; }
+    .pdf { height: 560px; }
+    .sec { padding-bottom: 56px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="nav">
+    <a class="name" href="#top">Yamit Chinchilla</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="https://www.linkedin.com/in/yamit-ospina-5456067b/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </header>
+
+  <div class="banner" id="top"><img src="assets/banner.jpg" alt="Data driven" width="1400" height="350"></div>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Data analyst · Data scientist · Business analyst · Sydney</p>
+      <h1>I turn complex datasets into business decisions</h1>
+      <p class="lede">Exploratory analysis, predictive modelling and executive dashboards, built end to end with Python, SQL, Power BI and Tableau.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn quiet" href="#resume">Resume</a>
+        <a class="btn quiet" href="https://www.linkedin.com/in/yamit-ospina-5456067b/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="assets/profile.png" alt="Portrait of Yamit Chinchilla" width="232" height="309">
+      <p>MSc Data Science, Western Sydney University</p>
+    </figure>
+  </section>
+
+  <section class="sec" aria-label="Key figures">
+    <div class="proof">
+      <div class="stat"><b>3+</b><span>years at PwC and Veridooh</span></div>
+      <div class="stat"><b>85%+</b><span>accuracy in turnover and churn models</span></div>
+      <div class="stat"><b>15+</b><span>data inconsistencies resolved monthly at PwC</span></div>
+      <div class="stat"><b>$2.7M</b><span>attrition cost quantified</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="sec-head"><h2>About</h2></div>
+    <div class="about">
+      <div>
+        <p>Master of Data Science from Western Sydney University, with AWS Cloud Practitioner and AI Practitioner certifications.</p>
+        <p>Over 3 years at PwC and Veridooh I have turned complex datasets into strategic business insights, helping organisations make faster, evidence-based decisions. My projects cover workforce analytics, educational equity and churn prediction.</p>
+      </div>
+      <dl id="contact">
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/yamit-ospina-5456067b/">yamit-ospina-5456067b</a></dd>
+        <dt>Email</dt><dd><a href="mailto:yamit.chinchillao@gmail.com">yamit.chinchillao@gmail.com</a></dd>
+        <dt>Email</dt><dd><a href="mailto:yamit.chinchillao02@outlook.com">yamit.chinchillao02@outlook.com</a></dd>
+        <dt>Location</dt><dd>Sydney, Australia</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="sec-head"><h2>Projects</h2></div>
+    <div class="projects">
+
+      <a class="card feature pro" href="https://seemly-rise-bc3.notion.site/Operations-KPI-Forecasting-Console-3c1890e2c523815690accd933c011fe9?pvs=25">
+        <div class="copy">
+          <div class="badges"><span class="badge">Professional project</span><span class="badge">Veridooh</span><span class="badge">Built with AI</span></div>
+          <h3>Operations KPI and forecasting console</h3>
+          <p class="lead">A real production project on live business data: I audited the metrics, found and corrected two data-source errors that were distorting every headline number, and shipped a data pipeline with an analytics console on top.</p>
+          <ul class="points">
+            <li><b>Go-Live KPI framework</b> built against live Monday.com data, with metrics audited and redefined.</li>
+            <li><b>Data pipeline in Python on GCP</b>, from the source system to analysis-ready data.</li>
+            <li><b>Zero-server analytics console</b> with a self-validating demand forecast.</li>
+            <li><b>AI used across the build</b>, from pipeline code to validation.</li>
+          </ul>
+          <div class="tools">Python · SQL · GCP · Monday.com · Data engineering · AI-assisted development</div>
+          <span class="more">Read the case</span>
+        </div>
+        <ol class="flow" aria-label="Pipeline: Monday.com, audit, Python and GCP pipeline, analytics console">
+          <li><span class="n">01</span><b>Monday.com</b><span>Live operations data</span></li>
+          <li><span class="n">02</span><b>Audit and redefine</b><span>2 data-source errors corrected</span></li>
+          <li><span class="n">03</span><b>Python and GCP pipeline</b><span>Clean, validated, automated</span></li>
+          <li class="last"><span class="n">04</span><b>Analytics console</b><span>Zero-server, with a self-validating demand forecast</span></li>
+        </ol>
+      </a>
+
+      <a class="card feature uni" href="https://seemly-rise-bc3.notion.site/ICSEA-School-Performance-Analysis-NSW-2024-336890e2c52381ce8cdef916a1a376e7?pvs=25">
+        <div class="copy">
+          <div class="badges"><span class="badge">University project</span><span class="badge">MSc Data Science</span><span class="badge">Western Sydney University</span></div>
+          <div class="figure">2,187</div>
+          <div class="unit">NSW public schools analysed</div>
+          <h3>ICSEA school performance analysis, NSW 2024</h3>
+          <p class="lead">Predicting socio-educational advantage across NSW public schools with ML classification models, to uncover equity gaps in Australian education.</p>
+          <ul class="points">
+            <li><b>Four modelling approaches</b> compared on the same problem: SVM, KNN, neural networks and Lasso feature selection.</li>
+            <li><b>Full workflow</b> from data cleaning to modelling and visualisation.</li>
+          </ul>
+          <div class="tools">Python · Data cleaning · Data modelling · Data visualisation</div>
+          <span class="more">Read the case</span>
+        </div>
+        <ol class="flow flow-light" aria-label="Method: data, Lasso feature selection, three classifiers, equity gaps">
+          <li><span class="n">01</span><b>2,187 schools</b><span>Cleaned and prepared</span></li>
+          <li><span class="n">02</span><b>Lasso</b><span>Feature selection</span></li>
+          <li><span class="n">03</span><b>SVM · KNN · Neural network</b><span>Classification models compared</span></li>
+          <li class="last"><span class="n">04</span><b>Equity gaps</b><span>Socio-educational gaps across schools</span></li>
+        </ol>
+      </a>
+
+      <a class="card" href="https://seemly-rise-bc3.notion.site/Predicting-Employee-Turnover-Risk-Workforce-Retention-Strategy-336890e2c52381338b2fd1f4a1f2803d?pvs=25">
+        <div class="figure">$2.7M</div>
+        <div class="unit">financial impact of attrition</div>
+        <h3>Predicting employee turnover risk</h3>
+        <p>Decision Tree classifier across 1,470 employees to quantify the financial impact and identify 176 high-risk individuals, so HR can target retention actions. Tableau dashboard available.</p>
+        <div class="tools">Python · Tableau · Decision Tree</div>
+        <span class="more">Read the case</span>
+      </a>
+
+      <a class="card" href="https://seemly-rise-bc3.notion.site/Traffic-Signal-Experiment-Design-Simulating-an-A-B-Test-You-Can-t-Run-3e3890e2c52381c58720cc0449cb1d50?pvs=25">
+        <div class="figure">A/B</div>
+        <div class="unit">a test you can't run</div>
+        <h3>Traffic signal experiment design</h3>
+        <p>Discrete-event simulation of a Sydney intersection to test whether a red-amber phase improves flow. Rebuilt from my MSc capstone after finding the original experiment was confounded; the corrected result overturned my own conclusion.</p>
+        <div class="tools">Python · Simulation · Experiment design</div>
+        <span class="more">Read the case</span>
+      </a>
+
+    </div>
+    <p class="also">Also: <a href="https://seemly-rise-bc3.notion.site/MLB-Advanced-SQL-Analysis-370890e2c523810ea86efb813d5f33fc?pvs=25">MLB advanced SQL analysis</a></p>
+  </section>
+
+  <section class="sec" id="skills">
+    <div class="sec-head"><h2>Skills</h2></div>
+    <div class="skills">
+      <div>
+        <h3>Technical</h3>
+        <div class="row">
+          <h4>Python</h4>
+          <p>End-to-end pipelines: wrangling, cleaning, feature engineering, EDA and predictive modelling. Classification models (logistic regression, decision tree, random forest) reaching 85%+ accuracy on turnover and churn.</p>
+          <div class="tools">Pandas · NumPy · Scikit-learn · Seaborn · Matplotlib · TensorFlow</div>
+        </div>
+        <div class="row">
+          <h4>SQL</h4>
+          <p>Advanced querying, data validation, log analysis and troubleshooting of complex relational databases, used daily at PwC and Veridooh.</p>
+        </div>
+        <div class="row">
+          <h4>Business intelligence</h4>
+          <p>KPI dashboards, executive reports and data storytelling for technical and non-technical stakeholders, including CLV, churn and operational efficiency.</p>
+          <div class="tools">Power BI · Tableau</div>
+        </div>
+        <div class="row">
+          <h4>Cloud and AI</h4>
+          <p>Cloud architecture fundamentals and AI/ML services; supervised and unsupervised learning for risk assessment, churn prediction and workforce analytics.</p>
+          <div class="tools">AWS Cloud Practitioner · AWS AI &amp; ML Practitioner</div>
+        </div>
+        <div class="row">
+          <h4>Also</h4>
+          <p>Advanced Excel (pivot tables, VLOOKUP, dashboards), statistics in R, enterprise data management in SAP.</p>
+          <div class="tools">Excel · R · SAP · Jupyter · VS Code</div>
+        </div>
+      </div>
+      <div>
+        <h3>Working style</h3>
+        <div class="row"><h4>Data storytelling</h4><p>Complex findings as clear visual narratives for executives, in Power BI and Tableau.</p></div>
+        <div class="row"><h4>Stakeholder management</h4><p>Work with engineering, product and business teams at PwC and Veridooh to align requirements and deliver reliable data solutions.</p></div>
+        <div class="row"><h4>Problem solving</h4><p>Traced root causes of data quality issues and resolved 15+ monthly inconsistencies through validation protocols.</p></div>
+        <div class="row"><h4>Project management</h4><p>Advanced Diploma in Project Management: risk, scope and planning.</p></div>
+        <div class="row"><h4>Communication</h4><p>Dashboards and reports for management across multilingual, multicultural teams.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="resume">
+    <div class="sec-head"><h2>Resume</h2></div>
+    <div class="resume-bar">
+      <p>My full resume, as a PDF.</p>
+      <div class="actions">
+        <a class="btn primary" href="assets/Yamit_Ospina_Resume_General_2026_Public.pdf" download>Download PDF</a>
+        <a class="btn quiet" href="assets/Yamit_Ospina_Resume_General_2026_Public.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+        <a class="btn quiet" href="https://www.linkedin.com/in/yamit-ospina-5456067b/" target="_blank" rel="noopener">LinkedIn profile</a>
+      </div>
+    </div>
+    <object class="pdf" data="assets/Yamit_Ospina_Resume_General_2026_Public.pdf#view=FitH" type="application/pdf" aria-label="Resume PDF">
+      <p class="pdf-fallback">Your browser can't show the PDF here. <a href="assets/Yamit_Ospina_Resume_General_2026_Public.pdf">Download the resume</a>.</p>
+    </object>
+  </section>
+
+  <footer>
+    <span>Thanks for taking the time to look.</span>
+    <span>Yamit Chinchilla · Sydney</span>
+  </footer>
+</div>
+</body>
+</html>
